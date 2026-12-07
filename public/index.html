@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بانگ و زیکر | بەرنامەی ئایینی پڕۆفیشناڵ</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#059669" />
+  <!-- فۆنتی کوردی ڕەسەن و جوان -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- ئایکۆنەکان -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-mode">
+
+  <!-- سەرپەڕە (Header) -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="logo-area">
+        <i class="fa-solid fa-mosque logo-icon"></i>
+        <div>
+          <h1 id="app-title">بانگ و زیکر</h1>
+          <span id="hijri-date" class="sub-date">بارکردنی بەروار...</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="quick-theme-btn" class="icon-btn" title="گۆڕینی دۆخی تاریک/ڕووناک">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button id="admin-open-btn" class="icon-btn admin-badge" title="پانێڵی بەڕێوەبەر">
+          <i class="fa-solid fa-user-shield"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- شریتی ئاگاداری ڕاستەوخۆ لە ئەدمینەوە -->
+    <div class="announcement-bar" id="announcement-bar">
+      <i class="fa-solid fa-bullhorn"></i>
+      <marquee id="announcement-text" direction="right">بەخێربێن بۆ بەرنامەی بانگ و زیکر...</marquee>
+    </div>
+  </header>
+
+  <!-- ناوەڕۆکی سەرەکی -->
+  <main class="container">
+
+    <!-- بەشی ١: کاتەکانی بانگ -->
+    <section id="tab-prayer" class="tab-content active">
+      <div class="hero-card">
+        <div class="city-selector-row">
+          <div>
+            <span class="label-small">شارەکەت هەڵبژێرە:</span>
+            <select id="city-select" class="city-dropdown">
+              <option value="Erbil">هەولێر (Erbil)</option>
+              <option value="Sulaymaniyah">سلێمانی (Sulaymaniyah)</option>
+              <option value="Duhok">دهۆک (Duhok)</option>
+              <option value="Halabja">هەڵەبجە (Halabja)</option>
+              <option value="Kirkuk">کەرکووک (Kirkuk)</option>
+              <option value="Ranya">ڕانیە و حاجیاوا (Ranya)</option>
+              <option value="Soran">سۆران (Soran)</option>
+              <option value="Zakho">زاخۆ (Zakho)</option>
+              <option value="Kalar">کەلار (Kalar)</option>
+            </select>
+          </div>
+          <div class="live-clock" id="live-clock">00:00:00</div>
+        </div>
+
+        <div class="next-prayer-box">
+          <span class="next-label">بانگی داهاتوو</span>
+          <h2 id="next-prayer-name">---</h2>
+          <div class="countdown" id="countdown-timer">00:00:00</div>
+        </div>
+      </div>
+
+      <!-- خشتەی کاتەکانی بانگ -->
+      <div class="prayer-list" id="prayer-times-list">
+        <div class="prayer-item" data-prayer="Fajr">
+          <div class="p-info"><i class="fa-solid fa-cloud-moon"></i> <span>بەیانی (Fajr)</span></div>
+          <span class="p-time" id="time-Fajr">--:--</span>
+        </div>
+        <div class="prayer-item" data-prayer="Sunrise">
+          <div class="p-info"><i class="fa-solid fa-sun"></i> <span>خۆرهەڵاتن (Sunrise)</span></div>
+          <span class="p-time" id="time-Sunrise">--:--</span>
+        </div>
+        <div class="prayer-item" data-prayer="Dhuhr">
+          <div class="p-info"><i class="fa-solid fa-sun"></i> <span>نیوەڕۆ (Dhuhr)</span></div>
+          <span class="p-time" id="time-Dhuhr">--:--</span>
+        </div>
+        <div class="prayer-item" data-prayer="Asr">
+          <div class="p-info"><i class="fa-solid fa-cloud-sun"></i> <span>عەسر (Asr)</span></div>
+          <span class="p-time" id="time-Asr">--:--</span>
+        </div>
+        <div class="prayer-item" data-prayer="Maghrib">
+          <div class="p-info"><i class="fa-solid fa-moon"></i> <span>ئێوارە (Maghrib)</span></div>
+          <span class="p-time" id="time-Maghrib">--:--</span>
+        </div>
+        <div class="prayer-item" data-prayer="Isha">
+          <div class="p-info"><i class="fa-solid fa-star-and-crescent"></i> <span>خەوتنان (Isha)</span></div>
+          <span class="p-time" id="time-Isha">--:--</span>
+        </div>
+      </div>
+
+      <!-- فەرموودەی ڕۆژ (لەلایەن تۆوە زیاد دەکرێت) -->
+      <div class="card hadith-card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-book-quran"></i> فەرموودە و ئامۆژگاری</h3>
+        </div>
+        <p id="hadith-text" class="arabic-text">بارکردن...</p>
+        <span id="hadith-source" class="badge"></span>
+      </div>
+    </section>
+
+    <!-- بەشی ٢: زیکرەکان -->
+    <section id="tab-azkar" class="tab-content">
+      <div class="section-header">
+        <h2>زیکر و ویردەکانی ڕۆژانە</h2>
+        <div class="filter-pills" id="azkar-filters">
+          <button class="pill active" data-cat="all">هەمووی</button>
+          <button class="pill" data-cat="زیکری بەیانیان">بەیانیان</button>
+          <button class="pill" data-cat="زیکری ئێواران">ئێواران</button>
+          <button class="pill" data-cat="زیکری دوای نوێژ">دوای نوێژ</button>
+          <button class="pill" data-cat="زیکری خەوتن">خەوتن</button>
+        </div>
+      </div>
+      <div id="azkar-container" class="cards-grid"></div>
+    </section>
+
+    <!-- بەشی ٣: تەسبیحاتی ئەلیکترۆنی و قیبلەنما -->
+    <section id="tab-tools" class="tab-content">
+      <!-- تەسبیحات -->
+      <div class="card tasbih-card">
+        <h2><i class="fa-solid fa-hands-praying"></i> تەسبیحاتی ئەلیکترۆنی</h2>
+        <select id="tasbih-phrase" class="form-input">
+          <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+          <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+          <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+          <option value="لَا إِلَٰهَ إِلَّا اللَّهُ">لَا إِلَٰهَ إِلَّا اللَّهُ</option>
+          <option value="أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</option>
+          <option value="اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</option>
+        </select>
+
+        <div class="tasbih-display">
+          <span id="tasbih-count">0</span>
+          <small>کۆی گشتی ئەمڕۆ: <b id="tasbih-total">0</b></small>
+        </div>
+
+        <div class="tasbih-controls">
+          <button id="tasbih-btn" class="btn-tasbih">زیکر بکە</button>
+          <button id="tasbih-reset" class="btn-secondary"><i class="fa-solid fa-rotate-right"></i> سفرکردنەوە</button>
+        </div>
+      </div>
+
+      <!-- قیبلەنما -->
+      <div class="card qibla-card">
+        <h2><i class="fa-solid fa-compass"></i> ئاڕاستەی قیبلە (لە کوردستانەوە)</h2>
+        <p class="muted">ئاڕاستەی کەعبەی پیرۆز بەپێی گۆشەی جوگرافی:</p>
+        <div class="compass-box">
+          <div class="compass-circle">
+            <span class="dir-n">N</span>
+            <span class="dir-e">E</span>
+            <span class="dir-s">S</span>
+            <span class="dir-w">W</span>
+            <div class="qibla-needle" id="qibla-needle">
+              <i class="fa-solid fa-kaaba"></i>
+            </div>
+          </div>
+        </div>
+        <p id="qibla-degree" class="qibla-info">گۆشەی قیبلە: ١٩٥° (باشووری ڕۆژئاوا)</p>
+      </div>
+    </section>
+
+    <!-- بەشی ٤: پرسیار و وەڵامی ئایینی -->
+    <section id="tab-qa" class="tab-content">
+      <div class="section-header">
+        <h2>پرسیار و وەڵامی ئایینی</h2>
+        <input type="text" id="qa-search" class="form-input" placeholder="گەڕان لە پرسیارەکاندا..." />
+      </div>
+      <div id="qa-container" class="qa-list"></div>
+    </section>
+
+    <!-- بەشی ٥: ڕێکخستنەکان (Settings) لەگەڵ Dark Mode -->
+    <section id="tab-settings" class="tab-content">
+      <div class="section-header">
+        <h2><i class="fa-solid fa-gear"></i> ڕێکخستنەکان (Settings)</h2>
+      </div>
+
+      <div class="card settings-list">
+        <!-- دۆخی تاریک (Dark Mode) -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <i class="fa-solid fa-moon setting-icon"></i>
+            <div>
+              <h4>دۆخی تاریک (Dark Mode)</h4>
+              <p>گۆڕینی ڕووکاری بەرنامە بۆ ڕەنگی تاریک بۆ پاراستنی چاو</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="dark-mode-toggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <!-- دەنگی بانگ (ئاگادارکردنەوە) -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <i class="fa-solid fa-volume-high setting-icon"></i>
+            <div>
+              <h4>دەنگی بانگ لە کاتی نوێژدا</h4>
+              <p>لێدانی دەنگی بانگ کاتێک کاتی نوێژ دێت</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="adhan-sound-toggle" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <!-- قەبارەی فۆنت -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <i class="fa-solid fa-text-height setting-icon"></i>
+            <div>
+              <h4>قەبارەی نووسین</h4>
+              <p>گەورەکردن یان بچووککردنەوەی فۆنتی زیکر و پرسیارەکان</p>
+            </div>
+          </div>
+          <select id="font-size-select" class="city-dropdown">
+            <option value="16px">ئاسایی</option>
+            <option value="19px">گەورە</option>
+            <option value="22px">زۆر گەورە</option>
+          </select>
+        </div>
+
+        <!-- تاقیکردنەوەی دەنگی بانگ -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <i class="fa-solid fa-play setting-icon"></i>
+            <div>
+              <h4>تاقیکردنەوەی دەنگی بانگ</h4>
+              <p>گوێگرتن لە دەنگی بانگی مەککە</p>
+            </div>
+          </div>
+          <button id="test-adhan-btn" class="btn-primary">لێدان / وەستان</button>
+        </div>
+
+        <!-- چوونە ناو پانێڵی بەڕێوەبەر -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <i class="fa-solid fa-lock setting-icon"></i>
+            <div>
+              <h4>پانێڵی بەڕێوەبەر (Admin Panel)</h4>
+              <p>زیادکردنی زیکر و پرسیاری نوێ لەلایەن خاوەنی بەرنامەوە</p>
+            </div>
+          </div>
+          <button id="settings-admin-btn" class="btn-secondary">کردنەوە</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- مۆداڵی پانێڵی بەڕێوەبەر (Admin Panel) بۆ ئەوەی سات بە سات شتی نوێ زیاد بکەیت -->
+  <div id="admin-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-shield"></i> پانێڵی بەڕێوەبەر (Admin)</h3>
+        <button id="close-admin-btn" class="close-btn">&times;</button>
+      </div>
+
+      <!-- فۆڕمی چوونەژوورەوە -->
+      <div id="admin-login-box">
+        <p>تکایە وشەی نهێنی بەڕێوەبەر بنووسە بۆ زیادکردنی بابەتی نوێ:</p>
+        <input type="password" id="admin-pass-input" class="form-input" placeholder="وشەی نهێنی (alan2026)" />
+        <button id="admin-login-submit" class="btn-primary full-width">چوونەژوورەوە</button>
+        <p id="admin-error" class="error-msg"></p>
+      </div>
+
+      <!-- بەشی بەڕێوەبردن دوای چوونەژوورەوە -->
+      <div id="admin-dashboard" style="display: none;">
+        <div class="admin-tabs">
+          <button class="a-tab active" data-atab="add-zikr">+ زیکری نوێ</button>
+          <button class="a-tab" data-atab="add-qa">+ پرسیار و وەڵام</button>
+          <button class="a-tab" data-atab="add-news">+ فەرموودە و ئاگاداری</button>
+          <button class="a-tab" data-atab="manage-list">سڕینەوە</button>
+        </div>
+
+        <!-- ١. زیادکردنی زیکر -->
+        <form id="form-add-zikr" class="admin-form active">
+          <label>جۆری زیکر:</label>
+          <select id="z-cat" class="form-input">
+            <option value="زیکری بەیانیان">زیکری بەیانیان</option>
+            <option value="زیکری ئێواران">زیکری ئێواران</option>
+            <option value="زیکری دوای نوێژ">زیکری دوای نوێژ</option>
+            <option value="زیکری خەوتن">زیکری خەوتن</option>
+          </select>
+          <input type="text" id="z-title" class="form-input" placeholder="ناونیشانی زیکر" required />
+          <textarea id="z-arabic" class="form-input" placeholder="دەقی عەرەبی زیکرەکە" required></textarea>
+          <textarea id="z-kurdish" class="form-input" placeholder="مانای کوردی زیکرەکە" required></textarea>
+          <input type="number" id="z-count" class="form-input" placeholder="ژمارەی دووبارەکردنەوە (نموونە: 3)" value="1" required />
+          <input type="text" id="z-reward" class="form-input" placeholder="پاداشت و فەزڵی زیکرەکە (ئارەزوومەندانە)" />
+          <button type="submit" class="btn-primary full-width">بڵاوکردنەوەی زیکر بۆ هەمووان</button>
+        </form>
+
+        <!-- ٢. زیادکردنی پرسیار و وەڵام -->
+        <form id="form-add-qa" class="admin-form">
+          <input type="text" id="qa-cat" class="form-input" placeholder="بوار (نموونە: نوێژ، ڕۆژوو، عەقیدە)" required />
+          <textarea id="qa-q" class="form-input" placeholder="پرسیارەکە بنووسە..." required></textarea>
+          <textarea id="qa-a" class="form-input" rows="4" placeholder="وەڵامی شەرعی و زانستی بنووسە..." required></textarea>
+          <button type="submit" class="btn-primary full-width">بڵاوکردنەوەی پرسیار و وەڵام</button>
+        </form>
+
+        <!-- ٣. زیادکردنی فەرموودە و شریتی ئاگاداری -->
+        <form id="form-add-news" class="admin-form">
+          <h4>گۆڕینی ئاگاداری سەرەوەی بەرنامە:</h4>
+          <input type="text" id="news-banner" class="form-input" placeholder="دەقی ئاگاداری نوێ..." />
+          <button type="button" id="save-banner-btn" class="btn-secondary full-width">نوێکردنەوەی ئاگاداری</button>
+          <hr style="margin: 15px 0; opacity: 0.2;">
+          <h4>زیادکردنی فەرموودەی نوێ:</h4>
+          <textarea id="h-text" class="form-input" placeholder="دەقی فەرموودە و وەرگێڕانی کوردی..." required></textarea>
+          <input type="text" id="h-source" class="form-input" placeholder="سەرچاوە (نموونە: رواه البخاري)" />
+          <button type="submit" class="btn-primary full-width">بڵاوکردنەوەی فەرموودە</button>
+        </form>
+
+        <!-- ٤. بەڕێوەبردن و سڕینەوە -->
+        <div id="form-manage-list" class="admin-form">
+          <h4>زیکرەکان:</h4>
+          <div id="admin-azkar-list" class="manage-box"></div>
+          <h4 style="margin-top: 15px;">پرسیارەکان:</h4>
+          <div id="admin-qa-list" class="manage-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- دەنگی بانگ -->
+  <audio id="adhan-audio" src="https://www.islamcan.com/audio/adhan/azan1.mp3" preload="none"></audio>
+
+  <!-- مینیوی خوارەوە (Bottom Navigation) -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="tab-prayer">
+      <i class="fa-solid fa-mosque"></i>
+      <span>بانگ</span>
+    </button>
+    <button class="nav-btn" data-target="tab-azkar">
+      <i class="fa-solid fa-book-open"></i>
+      <span>زیکرەکان</span>
+    </button>
+    <button class="nav-btn" data-target="tab-tools">
+      <i class="fa-solid fa-compass"></i>
+      <span>تەسبیح و قیبلە</span>
+    </button>
+    <button class="nav-btn" data-target="tab-qa">
+      <i class="fa-solid fa-circle-question"></i>
+      <span>پرسیار و وەڵام</span>
+    </button>
+    <button class="nav-btn" data-target="tab-settings">
+      <i class="fa-solid fa-gear"></i>
+      <span>ڕێکخستن</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

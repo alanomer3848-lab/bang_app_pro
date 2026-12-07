@@ -1,0 +1,16 @@
+{
+  "name": "بانگ و زیکر - بەرنامەی ئایینی",
+  "short_name": "بانگ و زیکر",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#059669",
+  "description": "کاتەکانی بانگ، زیکرەکان، تەسبیحات، قیبلە و پرسیار و وەڵامی ئایینی",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4358/4358666.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
